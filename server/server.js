@@ -19,10 +19,13 @@ import { synthesizeVoice, warmVoice, voiceGateInfo, voiceConfigured, voiceInfo, 
 import { ORCHESTRATOR_SYSTEM, buildOrchestratorMessage, buildMeaningfulContext, resolveSafety, normalizeText, SAFETY_FALLBACK, validateDecision, cleanHistory } from "./orchestrator.js";
 import { SHIFT_SYSTEM, SHIFT_KINDS, buildShiftMessage, validateShift } from "./shift.js";
 import zlib from "node:zlib";
+import crypto from "node:crypto";
 import { AsyncLocalStorage } from "node:async_hooks";
 /* V101: every request carries the app's language (x-lang), so every AI answer comes back in it — the Warrior, the Mirror, the Shadow, Talk, all of them */
 const REQ = new AsyncLocalStorage();
 import { clientIp, takeAi, canVoice, spendVoice, guardInfo, isAdmin, LIMITS } from "./guard.js";
+/* V127: Inner Space Plus — unlock codes (and Google Play, when it is set up) */
+import { checkCode, checkPlay, makeCodes, listCodes, revokeCode, licenseConfigured } from "./license.js";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 loadDotEnv(path.join(__dirname, ".env"));
@@ -39,6 +42,22 @@ const FEELINGS = new Set(["I feel lost","I need clarity","I need confidence","I 
 const MODES = new Set(["guide","talk","shift"]);
 
 const AI_ROUTES = new Set(["/api/orchestrate","/api/shift","/api/mirror","/api/guide/warrior","/api/deep-session","/api/talk","/api/shadow","/api/translate","/api/origin/today","/api/origin/thread"]);
+/* V127: GitHub's website refuses a file over 25 MB, and the app is bigger than that. So the app may arrive in pieces
+   (inner-space.app.1.bin, inner-space.app.2.bin … listed in inner-space.app.json); they are joined into inner-space.html here,
+   before anyone is served. If a piece is missing or old, the page that is already there stays, and the log says so. */
+function joinApp() {
+  try {
+    const meta = JSON.parse(fs.readFileSync(path.join(ROOT, "inner-space.app.json"), "utf8"));
+    if (!meta || !Array.isArray(meta.parts) || !meta.parts.length) return;
+    const out = path.join(ROOT, "inner-space.html"), hash = b => crypto.createHash("sha256").update(b).digest("hex");
+    if (fs.existsSync(out) && fs.statSync(out).size === meta.size && hash(fs.readFileSync(out)) === meta.sha256) return console.log(`App: ${meta.version || "the page"} is in place`);
+    const all = Buffer.concat(meta.parts.map(p => { if (!/^inner-space\.app\.\d+\.bin$/.test(p)) throw new Error("bad piece name " + p); return fs.readFileSync(path.join(ROOT, p)); }));
+    if (all.length !== meta.size || hash(all) !== meta.sha256) return console.log("App: the pieces do not match inner-space.app.json (is one of them missing, or still the old one?). The page that was there stays.");
+    fs.writeFileSync(out + ".tmp", all); fs.renameSync(out + ".tmp", out);
+    console.log(`App: joined ${meta.parts.length} pieces into inner-space.html (${(all.length / 1e6).toFixed(1)} MB) ${meta.version || ""}`);
+  } catch (e) { if (e.code !== "ENOENT") console.log("App pieces:", e.message); }
+}
+joinApp();
 http.createServer((req, res) => REQ.run({ lang: String(req.headers["x-lang"] || "").slice(0, 2).toLowerCase() }, () => route(req, res))).listen(PORT, () => {
   started();
 });
@@ -57,6 +76,8 @@ async function route(req, res) {
     if (req.method === "POST" && req.url === "/api/shadow") return await handleShadow(req, res);
     if (req.method === "POST" && req.url === "/api/translate") return await handleTranslate(req, res);
     if (req.method === "POST" && req.url === "/api/voice") return await handleVoice(req, res);
+    if (req.method === "POST" && req.url === "/api/license") return await handleLicense(req, res);
+    if (req.url.startsWith("/api/license/")) { if (!isAdmin(req, studioLocal(req))) return send(res, 403, { error: "Owner only" }); return await handleLicenseOwner(req, res); }
     if (req.method === "POST" && req.url === "/api/origin/today") return await handleOriginToday(req, res);
     if (req.method === "POST" && req.url === "/api/origin/thread") return await handleOriginThread(req, res);
     if (req.method === "POST" && req.url === "/api/voice/warm") return await handleVoiceWarm(req, res);
@@ -69,6 +90,7 @@ async function route(req, res) {
     if (req.method === "POST" && req.url.startsWith("/api/studio/delete")) return handleStudioDelete(req, res);
     if (req.method === "GET" && req.url === "/api/health") return send(res, 200, { server: "ok", apiKeyConfigured: !!API_KEY, voiceConfigured: voiceConfigured(), voice: voiceInfo(), model: MODEL, timeoutMs: UPSTREAM_TIMEOUT_MS, limits: { aiPerDay: LIMITS.aiPerDay(), voiceCharsPerDay: LIMITS.voiceCharsPerDay() } });
     if (req.method === "POST" && req.url === "/api/test-model") { if (!isAdmin(req, studioLocal(req))) return send(res, 403, { error: "Owner only" }); return await handleTestModel(res); }
+    if ((req.method === "GET" || req.method === "HEAD") && req.url.startsWith("/vp/")) return serveLine(req, res);
     if (req.method === "GET" || req.method === "HEAD") return serveStatic(req, res);
     return send(res, 405, { error: "Method not allowed" });
   } catch (err) { console.error(err); return send(res, 500, { error: "Server error" }); }
@@ -77,6 +99,7 @@ function started() {
   console.log(`Inner Space → http://localhost:${PORT}`);
   /* make the compressed page once at start, so the first visitor never waits for it */
   setTimeout(() => { try { const f = path.join(ROOT, "inner-space.html"); const st = fs.statSync(f); const t0 = Date.now(); packed(f, st, "br"); packed(f, st, "gzip"); console.log(`Page ready: ${(st.size/1e6).toFixed(1)} MB → br ${(PACKED.get(`${f}|${st.mtimeMs}|br`).length/1e6).toFixed(1)} MB (${Date.now()-t0} ms)`); } catch (e) { console.log("Page not found next to /server:", e.message); } }, 50);
+  console.log(licenseConfigured() ? "Plus: unlock codes are on (make them at /plus-admin.html)" : "Plus: unlock codes are off (LICENSE_SECRET not set)");
   console.log(API_KEY ? `Model: ${MODEL}` : "WARNING: ANTHROPIC_API_KEY not set — /api/orchestrate returns 503 and the page uses its local fallback.");
   resolveNamedVoice().then(r => {
     if (r.status === "no-key") return console.log("Voice: device voice (no ElevenLabs key)");
@@ -461,6 +484,18 @@ function parseJsonLoose(text) {
 function clip(v) { return typeof v === "string" ? v.trim().slice(0, MAX_TEXT) : ""; }
 
 /* ---------------- static + helpers ---------------- */
+/* V128 · Brian's recorded lines. vox/packs.json maps a line id to [file number, offset, length] inside vox/p<N>.bin;
+   GET /vp/<id>.mp3 hands that slice out. The files are plain site files: no key, no outside service, no limit. */
+let VP_IDX = null;
+function vpIndex() { if (VP_IDX) return VP_IDX; try { const j = JSON.parse(fs.readFileSync(path.join(ROOT, "vox", "packs.json"), "utf8")); VP_IDX = { files: (j.files || []).filter(f => /^p\d+\.bin$/.test(f)), at: j.at || {} }; console.log(`Recorded voice: ${Object.keys(VP_IDX.at).length} lines in ${VP_IDX.files.length} file(s)`); } catch { VP_IDX = { files: [], at: {} }; } return VP_IDX; }
+function serveLine(req, res) {
+  const m = /^\/vp\/([a-z0-9]{1,14})\.mp3$/.exec(req.url.split("?")[0]); const idx = vpIndex(); const e = m && idx.at[m[1]]; const name = e && idx.files[e[0]];
+  if (!e || !name || !(e[2] > 0)) { res.writeHead(404, { "cache-control": "no-store" }); return res.end(); }
+  res.writeHead(200, { "content-type": "audio/mpeg", "content-length": e[2], "cache-control": "public, max-age=31536000, immutable" });
+  if (req.method === "HEAD") return res.end();
+  fs.createReadStream(path.join(ROOT, "vox", name), { start: e[1], end: e[1] + e[2] - 1 }).on("error", () => res.destroy()).pipe(res);
+}
+setImmediate(vpIndex);   // say at start-up how many lines are recorded, so the log shows the upload arrived
 const TYPES = { ".webmanifest": "application/manifest+json", ".m4a": "audio/mp4", ".ogg": "audio/ogg", ".wav": "audio/wav", ".html": "text/html; charset=utf-8", ".js": "text/javascript", ".css": "text/css", ".png": "image/png", ".jpg": "image/jpeg", ".webm": "video/webm", ".mp4": "video/mp4", ".json": "application/json", ".svg": "image/svg+xml", ".mp3": "audio/mpeg", ".webp": "image/webp", ".ico": "image/x-icon" };
 function serveStatic(req, res) {
   let urlPath = decodeURIComponent(req.url.split("?")[0]); if (urlPath === "/") urlPath = fs.existsSync(path.join(ROOT, "index.html")) ? "/index.html" : "/inner-space.html";  /* the website first; the app lives at /inner-space.html */
@@ -506,6 +541,23 @@ function readJson(req, limit) {
     req.on("data", c => { buf += c; if (buf.length > limit) { over = true; req.destroy(); } });
     req.on("end", () => { if (over) return resolve(null); try { resolve(JSON.parse(buf || "{}")); } catch { resolve(null); } });
     req.on("error", () => resolve(null)); });
+}
+/* POST /api/license — { code, device } or { store:"play", sku, token, device } → { ok, plan, until } | { ok:false, why } */
+async function handleLicense(req, res) {
+  const body = await readJson(req, 6000); if (!body) return send(res, 400, { ok: false, why: "unknown" });
+  const ip = clientIp(req);
+  try { const r = body.store === "play" ? await checkPlay(body.sku, body.token, ip) : checkCode(body.code, body.device, ip); return send(res, r.status, r.body); }
+  catch (e) { console.log("[license]", e.message); return send(res, 502, { ok: false, why: "server" }); }
+}
+/* the owner: make codes, see the ones in use, switch one off. From this PC, or with ADMIN_TOKEN (the page plus-admin.html sends it) */
+async function handleLicenseOwner(req, res) {
+  if (req.method === "GET" && req.url === "/api/license/list") return send(res, 200, listCodes());
+  if (req.method !== "POST") return send(res, 405, { error: "Method not allowed" });
+  const body = await readJson(req, 4000) || {};
+  if (req.url === "/api/license/make") { if (!licenseConfigured()) return send(res, 503, { error: "LICENSE_SECRET is not set" });
+    try { const codes = makeCodes(String(body.plan || ""), body.count); console.log(`[license] made ${codes.length} ${body.plan} code(s)`); return send(res, 200, { ok: true, plan: body.plan, codes }); } catch (e) { return send(res, 400, { error: e.message }); } }
+  if (req.url === "/api/license/revoke") return send(res, 200, revokeCode(body.code, !!body.back));
+  return send(res, 404, { error: "Not found" });
 }
 function send(res, status, obj) { const body = JSON.stringify(obj); res.writeHead(status, { "content-type": "application/json; charset=utf-8", "content-length": Buffer.byteLength(body), "cache-control": "no-store" }); res.end(body); }
 function loadDotEnv(file) { if (!fs.existsSync(file)) return; for (const line of fs.readFileSync(file, "utf8").split(/\r?\n/)) { const m = line.match(/^\s*([A-Z0-9_]+)\s*=\s*(.*?)\s*$/i); if (m && !(m[1] in process.env)) process.env[m[1]] = m[2].replace(/^["']|["']$/g, ""); } }

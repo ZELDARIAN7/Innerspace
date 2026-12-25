@@ -22,7 +22,9 @@ const MODEL = () => process.env.ELEVENLABS_MODEL || "eleven_multilingual_v2";
 /* V56.7: the guided rooms use the fast model (about 1 s a line instead of 4-8), so Brian never leaves a hole in the guidance.
    ELEVENLABS_MODEL_FAST overrides it; set it to the same as ELEVENLABS_MODEL to switch the fast path off. */
 const FAST_PROFILES = new Set(["deep-session", "adept", "night", "deep-2"]);
-const MODEL_FOR = (profile) => FAST_PROFILES.has(profile) ? (process.env.ELEVENLABS_MODEL_FAST || "eleven_turbo_v2_5") : MODEL();
+/* V121: every room speaks with the same model, so Brian sounds like Brian everywhere (the fast model made the
+   Room and the meditations sound like a different man). Set ELEVENLABS_MODEL_FAST on Render to bring the fast path back. */
+const MODEL_FOR = (profile) => FAST_PROFILES.has(profile) && process.env.ELEVENLABS_MODEL_FAST ? process.env.ELEVENLABS_MODEL_FAST : MODEL();
 /* one gate for everything that talks to ElevenLabs: free accounts allow 2 requests at a time, so live lines go to the front and warm-ups wait */
 const GATE = { max: Math.max(1, parseInt(process.env.ELEVENLABS_CONCURRENCY || "2", 10) || 2), running: 0, q: [] };
 function acquire(priority) { return new Promise(res => { const job = { res }; if (priority === "live") GATE.q.unshift(job); else GATE.q.push(job); drain(); }); }
