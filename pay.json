@@ -1,0 +1,43 @@
+{
+  "live": false,
+  "plans": [
+    {
+      "id": "yearly",
+      "sku": "plus_yearly",
+      "price": "$29.99",
+      "per": "year",
+      "best": true,
+      "url": ""
+    },
+    {
+      "id": "monthly",
+      "sku": "plus_monthly",
+      "price": "$4.99",
+      "per": "month",
+      "url": ""
+    },
+    {
+      "id": "lifetime",
+      "sku": "plus_lifetime",
+      "price": "$59.99",
+      "per": "once",
+      "url": ""
+    }
+  ],
+  "free": [
+    "rain",
+    "capsule",
+    "mandala",
+    "skins"
+  ],
+  "freeSkins": [
+    "emerald",
+    "abyss"
+  ],
+  "locks": [],
+  "renews": false,
+  "terms": "terms.html",
+  "privacy": "privacy.html",
+  "help": "support.html",
+  "manage": ""
+}

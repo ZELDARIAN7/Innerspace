@@ -1,0 +1,530 @@
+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"},k;for(k in v)A.vid[k]=v[k];for(k in i)A.img[k]=i[k];})();</script>
+<script id="v128-js-0">
+/* ===================== INNER SPACE — V128 · THE RECORDED VOICE, AND TWO QUIET ROOMS =====================
+   1. Brian's lines can be recorded once and kept on the site (vox/index.json lists them, the server hands
+      each one out at vp/<id>.mp3). A recorded line is played first; a line that is not recorded goes the
+      way it always went (the server's voice if there is one, else the phone's voice). Nothing here needs a key.
+   2. Origin and Music have no voice: nothing is spoken in those rooms, the words stay on the screen. */
+(function(){
+'use strict';
+var QUIET=/^(origin|origin-all|sky|thread|compare|year|design|portrait|music)$/;
+function room(){ try{ return (typeof Layer!=='undefined'&&Layer.current)||''; }catch(e){ return ''; } }
+function quietRoom(){ return QUIET.test(room()); }
+
+/* ---------- the id of a line: the same sum the packer uses (53 bits, base 36) ---------- */
+function norm(t){ t=String(t==null?'':t); try{ t=t.normalize('NFC'); }catch(e){} return t.replace(/\s+/g,' ').trim(); }
+function lineId(t){ var s=norm(t), h1=0xdeadbeef^0x128, h2=0x41c6ce57^0x128, i, ch;
+  for(i=0;i<s.length;i++){ ch=s.charCodeAt(i); h1=Math.imul(h1^ch,2654435761); h2=Math.imul(h2^ch,1597334677); }
+  h1=Math.imul(h1^(h1>>>16),2246822507)^Math.imul(h2^(h2>>>13),3266489909);
+  h2=Math.imul(h2^(h2>>>16),2246822507)^Math.imul(h1^(h1>>>13),3266489909);
+  return (4294967296*(2097151&h2)+(h1>>>0)).toString(36); }
+
+var HTTP=/^https?:$/.test(location.protocol);
+var Pack={ set:null, state:HTTP?'idle':'off', info:null, blobs:new Map(), p:null,
+  load:function(){ var me=this; if(me.state==='off') return Promise.resolve(false); if(me.p) return me.p;
+    me.state='loading';
+    me.p=fetch('vox/index.json',{cache:'no-cache'}).then(function(r){ if(!r.ok) throw new Error('no index'); return r.json(); }).then(function(j){
+      var list=typeof j.h==='string'?j.h.split(' '):(j.h||[]); me.set=new Set(list.filter(Boolean)); me.info={n:me.set.size,voice:j.voice||'',made:j.made||'',v:j.v||1};
+      me.state=me.set.size?'on':'off'; try{ dispatchEvent(new CustomEvent('innerspace:voicepack',{detail:me.info})); }catch(e){} return me.state==='on';
+    }).catch(function(){ me.state='off'; me.set=null; return false; });
+    return me.p; },
+  has:function(id){ return this.state==='on'&&this.set.has(id); },
+  blob:function(id){ var me=this, c=me.blobs.get(id); if(c) return c;
+    c=fetch('vp/'+id+'.mp3').then(function(r){ if(!r.ok||/text\/html/.test(r.headers.get('content-type')||'')) throw new Error('line '+r.status); return r.blob(); })
+      .then(function(b){ if(!b||b.size<200) throw new Error('empty line'); return b; });
+    me.blobs.set(id,c); c.catch(function(){ me.blobs.delete(id); try{ me.set&&me.set.delete(id); }catch(e){} });
+    if(me.blobs.size>48){ var first=me.blobs.keys().next().value; if(first!==id) me.blobs.delete(first); }
+    return c; } };
+
+/* a recorded line? — its id, or '' */
+function hit(text){ if(Pack.state==='idle') Pack.load(); if(Pack.state!=='on'||!text) return ''; var id=lineId(text); return Pack.set.has(id)?id:''; }
+
+/* what the rooms asked for, for the recording list (only kept when a test or the owner turns it on) */
+var REC=[]; function note(via,text,profile){ if(!window.__vp128rec||!text) return; REC.push({via:via,room:room(),profile:profile||'',text:String(text)}); }
+
+function quietHandle(){ return {mode:'read',paused:false,stopped:false,pause:function(){},resume:function(){},stop:function(){ this.stopped=true; },done:Promise.resolve()}; }
+
+function wire(){
+  var V=window.__innerSpace&&window.__innerSpace.Voice, M=window.__med56, VP=M&&M.VP;
+  if(!V||!VP||!V.speak||!V.fetchBlob) return false;
+  if(!V.__v121||!V.__v126fb) return false;              /* after the older layers, so this one sits outermost */
+  if(V.__v128) return true; V.__v128=1;
+  var fb0=V.fetchBlob, pl0=V.preload, sp0=V.speak, say0=VP.say;
+  V.fetchBlob=function(text,profile,prio){ var id=hit(text), me=this, a=arguments;
+    if(id) return Pack.blob(id).catch(function(){ return fb0.apply(me,a); });
+    return fb0.apply(this,arguments); };
+  V.preload=function(text,profile){ note('preload',text,profile); var id=hit(text); if(id){ Pack.blob(id).catch(function(){}); return; } return pl0?pl0.apply(this,arguments):undefined; };
+  V.speak=function(text,profile){ note('speak',text,profile);
+    if(quietRoom()) return quietHandle();
+    if(hit(text)&&this.mode!=='server'){ var keep=this.mode; this.mode='server'; try{ return sp0.apply(this,arguments); } finally { this.mode=keep; } }
+    return sp0.apply(this,arguments); };
+  VP.say=function(text,profile){ note('say',text,profile);
+    if(quietRoom()) return Promise.resolve(false);
+    if(hit(text)&&V.mode!=='server'&&this.el){ var keep=V.mode; V.mode='server'; try{ return say0.apply(this,arguments); } finally { V.mode=keep; } }
+    return say0.apply(this,arguments); };
+  return true; }
+if(!wire()){ var n=0, iv=setInterval(function(){ if(wire()||++n>120) clearInterval(iv); },250); }
+
+/* the look-ahead list the rooms send to the server: recorded lines are not made again, and quiet rooms send nothing */
+try{ var f0=window.fetch; if(f0&&!f0.__v128){ var fw=function(input,init){
+    try{ var url=String(typeof input==='string'?input:(input&&input.url)||'').split('?')[0];
+      if(/\/api\/voice\/warm$/.test(url)&&init&&typeof init.body==='string'){ var b=JSON.parse(init.body);
+        if(b&&Array.isArray(b.items)){ if(window.__vp128rec) b.items.forEach(function(t){ note('warm',t,b.profile); });
+          var keep=quietRoom()?[]:b.items.filter(function(t){ var id=hit(t); if(id) Pack.blob(id).catch(function(){}); return !id; });
+          if(!keep.length) return Promise.resolve(new Response('{"ok":true,"queued":0,"cached":0}',{status:200,headers:{'content-type':'application/json'}}));
+          if(keep.length!==b.items.length){ b.items=keep; init=Object.assign({},init,{body:JSON.stringify(b)}); } } }
+    }catch(e){}
+    return init===undefined?f0.call(window,input):f0.call(window,input,init); };
+  fw.__v128=1; window.fetch=fw; } }catch(e){}
+
+/* the list is fetched once the app has settled, so the first line of the first session is already known */
+function soon(){ setTimeout(function(){ Pack.load(); },1400); }
+if(document.readyState==='complete') soon(); else addEventListener('load',soon);
+
+window.__vp128={ id:lineId, norm:norm, hit:hit, pack:Pack, rec:REC, quiet:quietRoom, QUIET:QUIET };
+})();
+
+</script>
+<script id="v128-js-1">
+/* ===================== INNER SPACE — V128 · THE VOICE: REAL HUMS =====================
+   Every sound in The Voice now has a real recording (made with ElevenLabs, tuned to the room's own note):
+   "Hear it first" and each round's "Listen" play it. In "Your turn" a real hum (or a singing bowl) at the
+   sound's note runs quietly under your own voice; the space sounds keep running under you as themselves.
+   The recordings live on the site (vox/hum/…), not inside the app file. Without them — the phone file,
+   no signal — the app's own choir takes over exactly as before. Two sounds keep the app's exact choir on
+   purpose (the six-note scale and the two-note Music of the Spheres), because their notes must be exact. */
+(function(){
+'use strict';
+var DIR='vox/hum/';
+var IDS='hum om hu ah lam vam ram yam ham sohum satnam amen salam alleluia abracadabra shazam opensesame ma nam om_mani vowels7 iao eheieh sataname ramadasa gate hrim toning overtone nada chorus whistler saturn pulsar taos wow bloop buzzer apollo perseus sunsong schumann murmurs kingschamber oracle gum rrr sss shh zzz vuu haa eee ooo ngg'.split(' ');
+var HAVE=new Set(IDS.map(function(i){ return 'v_'+i+'_sound'; }));
+var BEDS={ hum:[[110,'v_bed_hum110'],[146.83,'v_bed_hum147'],[196,'v_bed_hum196']], bowl:[[123.47,'v_bed_bowl123'],[185,'v_bed_bowl185']] };
+var HTTP=/^https?:$/.test(location.protocol), ok=HTTP?null:false, pr=null, KEY='innerspace.vx128.bed';
+function url(name){ return DIR+name+'.mp3'; }
+function ready(){ if(ok!==null) return Promise.resolve(ok);
+  if(!pr) pr=fetch(url('v_hum_sound')).then(function(r){ ok=!!(r&&r.ok&&!/text\/html/.test(r.headers.get('content-type')||'')); return ok; }).catch(function(){ ok=false; return false; });
+  return pr; }
+function has(name){ if(!HAVE.has(name)) return Promise.resolve(false); return ready().then(function(y){ if(y) warm(name); return y; }); }
+function pref(){ try{ var v=localStorage.getItem(KEY); return v==='bowl'||v==='off'?v:'hum'; }catch(e){ return 'hum'; } }
+function fold(hz){ var f=hz||130; while(f>230) f/=2; while(f<98) f*=2; return f; }
+function sound(id){ try{ var L=window.__vx&&window.__vx.SOUNDS; for(var i=0;i<L.length;i++) if(L[i].id===id) return L[i]; }catch(e){} return null; }
+function isSpace(snd){ var sc=String(snd.sing||''); return sc.charAt(0)==='~'&&sc!=='~overtone'; }
+function bedFor(snd,kind){ var f=fold(snd.hz)*(String(snd.sing||'')==='~overtone'?.75:1), list=BEDS[kind]||BEDS.hum, best=list[0];
+  list.forEach(function(b){ if(Math.abs(Math.log(b[0]/f))<Math.abs(Math.log(best[0]/f))) best=b; });
+  return {name:best[1],rate:f/best[0]}; }
+/* what will run under the voice for this sound: its own recording (space), a bed, or nothing */
+function plan(snd){ if(!snd) return null; if(isSpace(snd)) return HAVE.has('v_'+snd.id+'_sound')?{name:'v_'+snd.id+'_sound',rate:1,gain:.34,own:true}:null;
+  if(!snd.hz) return null; var k=pref(); if(k==='off') return {off:true}; var b=bedFor(snd,k); b.gain=k==='bowl'?.62:.7; return b; }
+
+var bytes=new Map(), bufs=new Map(), live=null;
+function getBytes(name){ var p=bytes.get(name); if(!p){ p=fetch(url(name)).then(function(r){ if(!r.ok) throw new Error('no file'); return r.arrayBuffer(); }); bytes.set(name,p); p.catch(function(){ bytes.delete(name); }); } return p; }
+function warm(name){ try{ var m=/^v_(.+)_sound$/.exec(name), s=m&&sound(m[1]), pl=s&&plan(s); if(pl&&pl.name) getBytes(pl.name); }catch(e){} }
+function getBuf(c,name){ var k=name, p=bufs.get(k); if(!p){ p=getBytes(name).then(function(a){ return new Promise(function(res,rej){ try{ var q=c.decodeAudioData(a.slice(0),res,rej); if(q&&q.catch) q.catch(rej); }catch(e){ rej(e); } }); }); bufs.set(k,p); p.catch(function(){ bufs.delete(k); }); } return p; }
+function curve(up){ var n=64, a=new Float32Array(n), i; for(i=0;i<n;i++){ var x=i/(n-1); a[i]=up?Math.sin(x*Math.PI/2):Math.cos(x*Math.PI/2); } return a; }
+var UP=curve(true), DOWN=curve(false);
+/* a seamless bed from one take: copies that overlap by a second, each fading in as the last fades out */
+function loop(c,b,gain,rate){ var out=c.createGain(); out.gain.value=0; out.connect(c.destination);
+  var d=b.duration/rate, x=Math.min(1.2,d/4), t=c.currentTime+.06, srcs=[], i;
+  for(i=0;i<5;i++){ var s=c.createBufferSource(), g=c.createGain(), at=t+i*(d-x); s.buffer=b; s.playbackRate.value=rate; g.gain.setValueAtTime(0,at);
+    try{ g.gain.setValueCurveAtTime(UP,at,x); g.gain.setValueAtTime(1,at+x+.001); g.gain.setValueCurveAtTime(DOWN,at+d-x-.002,x); }catch(e){ g.gain.setValueAtTime(1,at); }
+    s.connect(g).connect(out); s.start(at); s.stop(at+d+.05); srcs.push(s); }
+  out.gain.setTargetAtTime(gain,c.currentTime,.45);
+  return { stop:function(){ var n=c.currentTime; try{ out.gain.cancelScheduledValues(n); out.gain.setTargetAtTime(0,n,.22); }catch(e){} setTimeout(function(){ srcs.forEach(function(s){ try{ s.stop(); }catch(e){} }); try{ out.disconnect(); }catch(e){} },1300); } }; }
+/* called by the room at "Your turn": true = this file has it (even when it is "quiet"), false = let the room's own pad play */
+function pad(snd,ACX){ if(ok!==true) return false; var pl=plan(snd); if(!pl) return false; padStop(); if(pl.off) return true;
+  var c=ACX&&ACX(); if(!c) return false; var tok={}; live={tok:tok,h:null};
+  getBuf(c,pl.name).then(function(b){ if(!live||live.tok!==tok) return; live.h=loop(c,b,pl.gain,pl.rate); }).catch(function(){});
+  return true; }
+function padStop(){ var l=live; live=null; if(l&&l.h) l.h.stop(); }
+/* the small switch in a session: what runs under your voice */
+var LBL={ hum:{en:'Under your voice: a hum',ar:'تحت صوتك: همهمة'}, bowl:{en:'Under your voice: a bowl',ar:'تحت صوتك: وعاء رنّان'}, off:{en:'Under your voice: quiet',ar:'تحت صوتك: صمت'} };
+function chip(ctrl,snd){ try{ if(ok!==true||!snd||!snd.hz||isSpace(snd)) return; var b=document.createElement('button'); b.type='button'; b.className='br-btn vx128-bed';
+    var lng=function(){ return (document.documentElement.lang||'en').slice(0,2)==='ar'?'ar':'en'; }, paint=function(){ b.textContent=LBL[pref()][lng()]; }; paint();
+    b.addEventListener('click',function(){ var o=['hum','bowl','off'], k=o[(o.indexOf(pref())+1)%3]; try{ localStorage.setItem(KEY,k); }catch(e){} paint(); var pl=plan(snd); if(pl&&pl.name) getBytes(pl.name); });
+    ctrl.appendChild(b); }catch(e){} }
+window.__vx128={ has:has, url:url, pad:pad, padStop:padStop, chip:chip, ready:ready, plan:plan, ids:IDS, state:function(){ return ok; } };
+if(HTTP){ var go=function(){ setTimeout(ready,2600); }; if(document.readyState==='complete') go(); else addEventListener('load',go); }
+})();
+
+</script>
+<script id="v128-js-2">
+/* V128 · SLEEP — three more stories. [English, Arabic, seconds of quiet after the line]
+   Original writing, in the same shape as the first three: slow on purpose, nothing happens, no breath is ever held,
+   and each one ends on rest, not on an event. */
+(function(){
+  'use strict';
+  var SC=window.__sl125Scripts; if(!SC||!SC.stories) return;
+  SC.stories.lighthouse={
+    name:['The Lighthouse Keeper’s Night','ليلة حارس الفنار'], sub:['A lamp to light, a sea to watch, nothing else to do','مصباحٌ يُضاء، وبحرٌ يُراقَب، ولا شيء آخر'],
+    lines:[
+      ['This is a story to fall asleep to. You don’t need to follow it. Let it wash past you like the sea.','هذه حكاية لتنام عليها. لا حاجة لأن تتابعها. دعها تمرّ بك كما يمرّ البحر.',4],
+      ['Lie back. Let your head sink into the pillow. Let your hands rest where they fell.','استلقِ. دع رأسك يغوص في الوسادة. ودع يديك ترتاحان حيث وقعتا.',6],
+      ['Tonight you are the keeper of a small white lighthouse, at the end of a long quiet coast.','الليلة أنت حارس فنارٍ أبيض صغير، عند آخر ساحلٍ طويل هادئ.',6],
+      ['The day is ending. The sky over the water is deep blue, and the first stars are coming out, one at a time.','النهار ينتهي. السماء فوق الماء زرقاء عميقة، والنجوم الأولى تظهر، واحدةً بعد واحدة.',7],
+      ['You have one small job tonight: to light the lamp. After that, there is nothing left to do.','لك عملٌ صغير واحد الليلة: أن تُضيء المصباح. وبعده لا يبقى شيء تفعله.',7],
+      ['You open the heavy wooden door. Inside, the air is cool and smells of salt and old stone.','تفتح الباب الخشبي الثقيل. في الداخل الهواء بارد، فيه رائحة ملحٍ وحجرٍ قديم.',7],
+      ['The stairs wind upward along the wall. You climb them slowly. There is no hurry at all.','الدرج يلتفّ صاعدًا على طول الجدار. تصعده ببطء. لا عجلة أبدًا.',8],
+      ['One step, and then another. Your hand slides along the smooth, cool rail.','درجة، ثم أخرى. يدك تنزلق على الدرابزين الأملس البارد.',8],
+      ['Through a small window you see the sea, dark and wide and calm.','من نافذة صغيرة ترى البحر، داكنًا واسعًا ساكنًا.',9],
+      ['You keep climbing. With every turn of the stairs, the day falls a little further behind you.','تواصل الصعود. ومع كل لفّة من الدرج، يبتعد النهار خلفك قليلًا.',9],
+      ['At the top there is a round room made of glass, and in the middle of it, the lamp.','في الأعلى غرفة مستديرة من زجاج، وفي وسطها المصباح.',9],
+      ['You light it. A warm gold glow fills the room, soft on your face and your hands.','تُشعله. يملأ الغرفة وهجٌ ذهبي دافئ، ناعمٌ على وجهك ويديك.',10],
+      ['Slowly, the light begins to turn.','وببطء، يبدأ الضوء يدور.',10],
+      ['A long, soft beam moves out over the water… around… and back again.','حزمةٌ طويلة ناعمة تمتدّ فوق الماء… تدور… وتعود.',11],
+      ['That is all it does. Out over the water… around… and back.','هذا كل ما تفعله. فوق الماء… تدور… وتعود.',12],
+      ['Your work is done. There is a chair by the window, with a thick wool blanket folded over it.','انتهى عملك. قرب النافذة كرسيّ، وعليه بطانية صوفٍ سميكة مطويّة.',10],
+      ['You sit down. You pull the blanket over your knees, then up to your chest.','تجلس. تسحب البطانية على ركبتيك، ثم إلى صدرك.',11],
+      ['Far below, small waves fold onto the rocks, and slide away again.','في الأسفل البعيد، أمواجٌ صغيرة تنطوي على الصخور، ثم تنسحب.',12],
+      ['A thin fog is coming in from the sea. The beam passes through it like a slow hand.','ضبابٌ خفيف يُقبل من البحر. والحزمة تمرّ فيه كيدٍ بطيئة.',12],
+      ['Somewhere out there, a boat sees your light and knows the way home. You don’t need to do anything more for it.','في مكانٍ ما هناك، قاربٌ يرى ضوءك فيعرف طريق العودة. ولا يلزمك أن تفعل له شيئًا آخر.',13],
+      ['The light turns. The waves fold. The fog drifts.','الضوء يدور. الأمواج تنطوي. الضباب ينساب.',14],
+      ['Your eyes follow the beam as it goes around… and each time, they are a little heavier.','عيناك تتبعان الحزمة وهي تدور… وفي كل مرّة تثقلان قليلًا.',14],
+      ['Around… and back. Around… and back.','تدور… وتعود. تدور… وتعود.',15],
+      ['Your shoulders are heavy under the blanket. Your hands are warm.','كتفاك ثقيلتان تحت البطانية. يداك دافئتان.',15],
+      ['The glass keeps the wind outside. In here it is still, and warm, and gold.','الزجاج يُبقي الريح في الخارج. وهنا سكونٌ ودفءٌ وذهب.',16],
+      ['You don’t have to watch the sea tonight. The light is watching it for you.','لا يلزمك أن تراقب البحر الليلة. الضوء يراقبه عنك.',17],
+      ['It will keep turning all night, without you. It knows how.','سيبقى يدور طوال الليل، من دونك. فهو يعرف كيف.',18],
+      ['Your breath is slow now, as slow as the beam.','نفَسك بطيء الآن، بطيءٌ كالحزمة.',18],
+      ['Out over the water…','فوق الماء…',20],
+      ['…around…','…تدور…',22],
+      ['…and back to you.','…وتعود إليك.',24],
+      ['The lamp is lit. The sea is calm. Everything that needed doing is done.','المصباح مُضاء. البحر ساكن. وكل ما كان ينبغي فعله قد فُعل.',26],
+      ['Sleep now, keeper. The light will stay on until morning…','نَم الآن أيها الحارس. الضوء سيبقى حتى الصباح…',30]
+    ]
+  };
+  SC.stories.garden={
+    name:['The Night Garden','حديقة الليل'], sub:['A walled garden under the moon, watered slowly','حديقةٌ مسوّرة تحت القمر، تُسقى على مهل'],
+    lines:[
+      ['This is a story for falling asleep. Nothing happens in it. That is the point.','هذه حكاية للنوم. لا شيء يحدث فيها. وهذا هو المقصود.',4],
+      ['Settle into the bed. Let your jaw loosen. Let your tongue rest.','استقرّ في السرير. أرخِ فكّك. ودع لسانك يرتاح.',6],
+      ['Tonight you are walking, very slowly, into a garden behind an old stone wall.','الليلة تمشي، ببطء شديد، إلى حديقةٍ خلف سورٍ حجريّ قديم.',6],
+      ['The gate is small and wooden. It opens without a sound, and closes behind you.','البوّابة صغيرة من خشب. تنفتح بلا صوت، وتنغلق خلفك.',7],
+      ['Inside, the moon is full, and everything is silver and deep blue.','في الداخل القمر بدر، وكل شيء فضّيّ وأزرق عميق.',7],
+      ['The air is cool and soft, and it smells of jasmine.','الهواء عليل ناعم، وفيه رائحة الياسمين.',8],
+      ['A path of flat stones leads between the flowers. The stones are still a little warm from the day.','ممرٌّ من حجارةٍ مسطّحة يمضي بين الأزهار. والحجارة ما زالت دافئة قليلًا من النهار.',8],
+      ['You walk slowly. One stone, then the next. There is nowhere you need to be.','تمشي ببطء. حجر، ثم الذي يليه. لا مكان يلزمك أن تبلغه.',9],
+      ['White flowers glow on both sides, as if they had kept a little of the moonlight for themselves.','أزهارٌ بيضاء تتوهّج على الجانبين، كأنها احتفظت لنفسها بشيء من ضوء القمر.',9],
+      ['By the wall there is an old watering can, already full.','قرب السور إبريق سقيٍ قديم، ممتلئٌ من قبل.',9],
+      ['You lift it. It is heavy, and cool in your hand.','ترفعه. هو ثقيل، وبارد في يدك.',9],
+      ['You tip it gently over the first bed of flowers. The water falls in a soft, steady rain.','تُميله برفق فوق أول حوضٍ من الأزهار. فينزل الماء مطرًا ناعمًا منتظمًا.',10],
+      ['The earth drinks it without a sound.','التراب يشربه بلا صوت.',11],
+      ['You move to the next bed. You tip the can. The water falls.','تنتقل إلى الحوض التالي. تُميل الإبريق. ينزل الماء.',12],
+      ['And the next. There is no need to count them.','والذي يليه. لا حاجة إلى عدّها.',12],
+      ['With each one, the can is a little lighter. And so are you.','ومع كل حوضٍ يخفّ الإبريق قليلًا. وأنت كذلك.',13],
+      ['A few fireflies drift over the path, slowly, blinking on… and off.','بضع يراعاتٍ تسبح فوق الممرّ ببطء، تضيء… وتنطفئ.',13],
+      ['When the can is empty, you set it down beside the wall. That was all the work there was.','حين يفرغ الإبريق تضعه قرب السور. كان ذلك كل العمل.',12],
+      ['At the end of the path there is a wooden bench, under a climbing vine.','في آخر الممرّ مقعدٌ خشبي، تحت نبتةٍ متسلّقة.',12],
+      ['You sit down. The wood is smooth and still warm.','تجلس. الخشب أملس وما زال دافئًا.',13],
+      ['The wall behind you keeps the whole world out. In here there is only the garden, and the moon.','السور خلفك يُبقي العالم كله في الخارج. وهنا لا شيء سوى الحديقة والقمر.',14],
+      ['A thin cloud slides slowly across the moon, and the garden dims… and brightens again.','غيمةٌ رقيقة تنزلق ببطء أمام القمر، فتخفت الحديقة… ثم تضيء من جديد.',15],
+      ['The flowers are closing for the night, each in its own time.','الأزهار تنغلق لليل، كلٌّ في وقتها.',16],
+      ['You can feel your own eyes doing the same.','وتشعر بعينيك تفعلان مثلها.',16],
+      ['The leaves move a little. Then they are still.','الأوراق تتحرّك قليلًا. ثم تسكن.',17],
+      ['Everything here has been watered. Everything here has what it needs.','كل شيء هنا قد سُقي. وكل شيء هنا لديه ما يحتاج.',18],
+      ['So do you.','وأنت كذلك.',18],
+      ['The garden will grow by itself tonight. Nobody has to watch it.','الحديقة ستنمو وحدها الليلة. لا أحد مطالَبٌ بمراقبتها.',20],
+      ['Your breath is slow, like the fireflies. On… and off.','نفَسك بطيء، كاليراعات. يضيء… وينطفئ.',20],
+      ['The moon is high. The gate is closed. The stones are warm.','القمر عالٍ. البوّابة مغلقة. الحجارة دافئة.',22],
+      ['You are part of the garden now, resting like everything else in it…','أنت الآن جزء من الحديقة، ترتاح كما يرتاح كل ما فيها…',26],
+      ['…until morning.','…حتى الصباح.',30]
+    ]
+  };
+  SC.stories.observatory={
+    name:['The Observatory on the Mountain','المرصد على الجبل'], sub:['A dome, a blanket, and a sky that turns slowly','قبّة، وبطانية، وسماءٌ تدور على مهل'],
+    lines:[
+      ['This is a story to fall asleep to. Let it go on without you whenever you like.','هذه حكاية لتنام عليها. دعها تمضي من دونك متى شئت.',4],
+      ['Let the bed take your weight. Let your forehead be smooth. Let your eyes rest behind their lids.','دع السرير يحمل ثقلك. أرخِ جبينك. ودع عينيك ترتاحان خلف جفنيك.',6],
+      ['Tonight you are high on a quiet mountain, at a small stone observatory with a round roof.','الليلة أنت في أعلى جبلٍ هادئ، عند مرصدٍ حجريّ صغير له سقفٌ مستدير.',6],
+      ['The path up was long, but that is over now. You have arrived, and there is nowhere further to go.','كان الطريق إلى هنا طويلًا، لكنه انتهى. لقد وصلت، ولا مكان أبعد تذهب إليه.',7],
+      ['Far below, the valleys are filling with soft mist. The lights of the towns are small and far away.','في الأسفل البعيد تمتلئ الوديان بضبابٍ ناعم. وأضواء البلدات صغيرة بعيدة.',8],
+      ['Up here the air is cool and thin and very clean.','هنا في الأعلى الهواء بارد خفيف شديد النقاء.',8],
+      ['You step inside. It is warm. One small lamp is glowing, the colour of honey.','تدخل. المكان دافئ. مصباحٌ صغير واحد يتوهّج بلون العسل.',8],
+      ['In the middle of the room there is a wide, soft chair that leans all the way back.','في وسط الغرفة كرسيّ عريض وثير، يميل إلى الخلف حتى آخره.',9],
+      ['You lie back in it. Someone has left a heavy blanket there. You pull it up to your chin.','تستلقي عليه. أحدهم ترك هناك بطانيةً ثقيلة. تسحبها حتى ذقنك.',9],
+      ['You reach out and turn one small wheel. Above you, the roof begins to open, slowly, without a sound.','تمدّ يدك وتدير عجلةً صغيرة. فوقك يبدأ السقف ينفتح، ببطء، بلا صوت.',10],
+      ['A long window of sky appears. And it is full of stars.','تظهر نافذةٌ طويلة من السماء. وهي مليئة بالنجوم.',10],
+      ['More than you have ever seen. So many that the dark between them looks soft.','أكثر مما رأيت في حياتك. كثيرةٌ حتى ليبدو الظلام بينها ناعمًا.',11],
+      ['A pale river of light runs across the whole sky.','نهرٌ شاحب من الضوء يعبر السماء كلها.',12],
+      ['You don’t need to know their names. You don’t need to count them. You only need to look.','لا يلزمك أن تعرف أسماءها. ولا أن تعدّها. يكفي أن تنظر.',12],
+      ['The stars are moving. Too slowly to see. But if you rest your eyes on one, you can almost feel it.','النجوم تتحرّك. أبطأ من أن تُرى. لكن إن أرحت عينيك على واحدة، تكاد تشعر بها.',13],
+      ['The whole sky is turning, very gently, around you.','السماء كلها تدور، برفقٍ شديد، من حولك.',14],
+      ['It has been turning like this since long before you were born. It asks nothing from you.','وهي تدور هكذا منذ زمنٍ بعيد قبل أن تولد. لا تطلب منك شيئًا.',14],
+      ['One star slides slowly to the edge of the opening… and out of sight.','نجمةٌ تنزلق ببطء إلى حافّة الفتحة… وتغيب عن النظر.',15],
+      ['Another one takes its place.','وتأخذ مكانها أخرى.',15],
+      ['Your arms are heavy under the blanket. Your legs are heavy. The chair is holding all of you.','ذراعاك ثقيلتان تحت البطانية. ساقاك ثقيلتان. والكرسيّ يحملك كلّك.',16],
+      ['The lamp has dimmed itself. Now there is only starlight, cool and quiet, on your face.','المصباح خفت من تلقاء نفسه. لم يبقَ إلا ضوء النجوم، باردًا هادئًا، على وجهك.',17],
+      ['Everything down in the valley can wait until tomorrow. It is very small from here.','كل ما في الوادي يستطيع أن ينتظر إلى الغد. هو صغيرٌ جدًا من هنا.',18],
+      ['A star… and the soft dark… and another star.','نجمة… والظلام الناعم… ونجمةٌ أخرى.',18],
+      ['Your eyes close for a moment. When they open, the sky has turned a little further.','تُغمض عينيك لحظة. وحين تفتحهما تكون السماء قد دارت قليلًا.',19],
+      ['They close again. That is alright. The stars will keep moving without you.','تُغمضان من جديد. لا بأس. النجوم ستواصل الحركة من دونك.',20],
+      ['Your breath is slow and even, as slow as the turning sky.','نفَسك بطيء منتظم، بطيءٌ كدوران السماء.',20],
+      ['The mountain is under you, wide and still, holding everything up.','الجبل تحتك، واسعٌ ساكن، يحمل كل شيء.',22],
+      ['The roof is open. The night is clear.','السقف مفتوح. الليل صافٍ.',24],
+      ['And the sky turns you, slowly, toward morning…','والسماء تديرك، ببطء، نحو الصباح…',30]
+    ]
+  };
+})();
+
+</script>
+<script id="v128-js-3">
+/* V128 · SLEEP, deeper.
+   1. Studio-made night sounds (rain on the window, waves on rocks, a fireplace, a sleeper train …; made with ElevenLabs) that become real sound worlds of the app:
+      they crossfade, obey the sleep timer and keep playing with the phone locked, exactly like the app's own sounds.
+      They live on the website (vox/night/), not inside the app file; where they cannot be reached the app's own sounds play instead.
+   2. Tonight's real moon: the moon in Sleep shows tonight's phase.
+   3. For the dark: a breathing light that slows down and goes out, a bedside clock, "when to wake", and a small record of your nights.
+   Nothing here asks for a permission, nothing is sent anywhere, and no breath is ever held. */
+(function(){
+  'use strict';
+  var ar=function(){ try{ return (document.documentElement.lang||'en').slice(0,2)==='ar'; }catch(e){ return false; } };
+  var T=function(en,a){ return ar()?(a||en):en; };
+  var L=function(p){ return p?(ar()?(p[1]||p[0]):p[0]):''; };
+  var q=function(tag,cls,txt){ var e=document.createElement(tag); if(cls) e.className=cls; if(txt!=null) e.textContent=txt; return e; };
+  var pad2=function(n){ return (n<10?'0':'')+n; };
+  var SND=function(){ try{ return (typeof RoomSoundManager!=='undefined'&&RoomSoundManager)||(window.__innerSpace&&window.__innerSpace.RoomSoundManager)||null; }catch(e){ return null; } };
+  var KEY='innerspace.sleep128';
+  var LS=function(){ var d={log:[],clock:false,bright:1,wake:'07:00'}; try{ var v=JSON.parse(localStorage.getItem(KEY)||'null'); if(v&&typeof v==='object'){ Object.keys(d).forEach(function(k){ if(v[k]===undefined) v[k]=d[k]; }); if(!Array.isArray(v.log)) v.log=[]; return v; } }catch(e){} return d; };
+  var SS=function(v){ try{ localStorage.setItem(KEY,JSON.stringify(v)); }catch(e){} };
+  var num=function(n){ try{ return ar()?Number(n).toLocaleString('ar-u-nu-arab',{useGrouping:false}):String(n); }catch(e){ return String(n); } };
+  var clockText=function(d){ try{ return d.toLocaleTimeString(ar()?'ar-u-nu-arab':'en',{hour:'numeric',minute:'2-digit'}); }catch(e){ return pad2(d.getHours())+':'+pad2(d.getMinutes()); } };
+
+  /* ═════════════ 1 · the studio-made night sounds, as sound worlds ═════════════ */
+  var DIR='vox/night/';
+  /* how loud a recording sits beside the app's own sounds at the same level (measured, see the V128 notes) */
+  var TRIM=.53;   /* measured 24 Dec 2026: at the same level setting the studio sounds came out 9.5 dB above the app's own on average (-33.5 against -43 dB at the master); this puts them about 4 dB above, beside the app's fuller sounds */
+  /* if a recording cannot be loaded (first time with no network): the same place from the app's own sounds */
+  var FALL={rain:{glass:{level:.66}},tent:{tent:{level:.72}},ocean:{ocean:{level:.7}},rocks:{ocean:{level:.6}},stream:{river:{level:.6}},
+    fire:{fire:{level:.7,layers:{crackle:.5}}},garden:{night:{level:.5,layers:{crickets:.34,owl:0}}},pines:{wind:{level:.45}},desert:{wind:{level:.4}},train:{train:{level:.74}},fan:{fan:{level:.7}}};
+  var COL={rain:'#9fb3ff',tent:'#7f9cff',ocean:'#6fd3e8',rocks:'#8fd0e0',stream:'#8fe0c0',fire:'#ffb36b',garden:'#b7e08f',pines:'#a9c7a0',desert:'#e8c48a',train:'#f1d29b',fan:'#c9c9d8'};
+  var night={ok:false,idx:null,_p:null,_buf:{},_order:[],
+    probe:function(){ if(night._p) return night._p;
+      night._p=(async function(){ if(!/^https?:$/.test(location.protocol)) return false;
+        try{ var r=await fetch(DIR+'index.json',{cache:'no-cache'}); if(!r.ok) return false; var j=await r.json(); if(!j||!j.s||!j.d) return false;
+          night.idx=j; night.ok=true; register(); try{ dispatchEvent(new Event('innerspace:nightsounds')); }catch(e){} return true; }catch(e){ return false; } })();
+      return night._p; },
+    ids:function(){ return night.ok?Object.keys(night.idx.s):[]; },
+    has:function(id){ return !!(night.ok&&night.idx.s[id]); },
+    name:function(id){ var s=night.ok&&night.idx.s[id]; return s&&s.n?s.n:null; },
+    nameOf:function(wid){ return typeof wid==='string'&&wid.indexOf('rec_')===0?night.name(wid.slice(4)):null; },
+    color:function(id){ return COL[id]||'#9fb3ff'; },
+    buffer:function(id,c){ if(night._buf[id]) return night._buf[id];
+      var p=fetch(DIR+id+'.mp3').then(function(r){ if(!r.ok) throw new Error('night '+r.status); return r.arrayBuffer(); })
+        .then(function(ab){ return new Promise(function(res,rej){ try{ var pr=c.decodeAudioData(ab,res,rej); if(pr&&pr.then) pr.then(res,rej); }catch(e){ rej(e); } }); });
+      night._buf[id]=p; night._order=night._order.filter(function(x){ return x!==id; }); night._order.push(id);
+      p.catch(function(){ delete night._buf[id]; });
+      /* a decoded recording is about 12 MB of memory: only the three a mix can hold are kept */
+      while(night._order.length>3){ var old=night._order.shift(); delete night._buf[old]; }
+      return p; }
+  };
+  function register(){ var S=SND(); if(!S||!S.DEFS) return;
+    night.ids().forEach(function(id){ var wid='rec_'+id; if(S.DEFS[wid]) return;
+      /* one layer that is not panned or "weathered" (param): the recording goes straight to the world's own volume */
+      S.DEFS[wid]={level:.8,trim:TRIM,still:true,rec:id,layers:[{id:'rec',name:'Recording',level:1,param:true,depth:1,make:function(K){ startRec(id,K.c); return {}; }}]};
+      try{ if(S.HIDDEN) S.HIDDEN[wid]=night.name(id)[0]; }catch(e){} });
+  }
+  function startRec(id,c){ var S=SND(), wid='rec_'+id, gen=S.gen;
+    night.buffer(id,c).then(function(buf){ var W=S.active[wid]; if(!W||W.dead||S.gen!==gen) return;
+      var info=night.idx.s[id]||{}, gd=+night.idx.pad||0, d=+night.idx.d, a=gd*.5;
+      /* the file is the loop with half a second of itself before and after, so any point inside loops cleanly whatever the decoder adds */
+      if(!(buf.duration>=a+d+.01)){ a=0; d=Math.max(1,buf.duration-.08); }
+      var mk=function(rate,gain){ var src=c.createBufferSource(); src.buffer=buf; src.loop=true; src.loopStart=a; src.loopEnd=a+d; src.playbackRate.value=rate;
+        var g=c.createGain(); g.gain.value=gain; src.connect(g); g.connect(W.out); src.start(c.currentTime+.03,a+Math.random()*d*.9);
+        W.nodes.push(src,g); S.nodes.push(src,g); };
+      /* two copies at slightly different speeds: the pattern takes minutes, not thirty seconds, to come round again */
+      if(info.two){ mk(1,.74); mk(.917,.66); } else mk(1,1);
+      W.recOn=true;
+    }).catch(function(){ var W=S.active[wid]; if(!W||W.dead||S.gen!==gen) return;
+      try{ var snap=(S.snapshot().worlds)||{}; delete snap[wid]; var f=FALL[id]||{}; Object.keys(f).forEach(function(k){ if(!snap[k]) snap[k]=f[k]; }); S.crossfadeTo({worlds:snap},2); }catch(e){} });
+  }
+  if(/^https?:$/.test(location.protocol)) setTimeout(function(){ night.probe(); },1800);
+
+  /* ═════════════ 2 · tonight's moon ═════════════ */
+  /* the lit part of the Moon and whether it is growing, from the date alone (Meeus, Astronomical Algorithms, ch. 48; good to about one percent) */
+  function moonNow(date){
+    var d=date||new Date(), JD=d.getTime()/86400000+2440587.5, t=(JD-2451545)/36525, R=Math.PI/180;
+    var D=(297.8501921+445267.1114034*t)*R, M=(357.5291092+35999.0502909*t)*R, Mp=(134.9633964+477198.8675055*t)*R;
+    var el=D/R+6.289*Math.sin(Mp)-2.1*Math.sin(M)+1.274*Math.sin(2*D-Mp)+.658*Math.sin(2*D)+.214*Math.sin(2*Mp)+.11*Math.sin(D);
+    el=((el%360)+360)%360;                      /* how far the Moon is round from the Sun: 0 new, 180 full */
+    var lit=(1-Math.cos(el*R))/2, wax=el<180, name;
+    if(lit<.025) name=['New moon','محاق'];
+    else if(lit>.975) name=['Full moon','بدر'];
+    else if(Math.abs(lit-.5)<.07) name=wax?['First quarter','التربيع الأول']:['Last quarter','التربيع الأخير'];
+    else if(lit<.5) name=wax?['Waxing crescent','هلال متزايد']:['Waning crescent','هلال متناقص'];
+    else name=wax?['Waxing gibbous','أحدب متزايد']:['Waning gibbous','أحدب متناقص'];
+    return {lit:lit,wax:wax,el:el,name:name};
+  }
+  /* the shadow on the moon picture: its disc is centred and .3744 of the picture wide in radius */
+  function shade(moonEl){
+    try{
+      if(!moonEl||moonEl.querySelector('.sl128-phase')) return;
+      var m=moonNow(), cv=document.createElement('canvas'), N=280; cv.width=cv.height=N; cv.className='sl128-phase'; cv.setAttribute('aria-hidden','true');
+      var x=cv.getContext('2d'), R=N*.3744+1.5, c=N/2, k=Math.cos(m.el*Math.PI/180);   /* k: 1 new … 0 quarter … -1 full */
+      if(m.lit<.985){
+        x.save(); x.translate(c,c); if(!m.wax) x.scale(-1,1);     /* growing: the light is on the right (as seen from the north) */
+        x.beginPath(); x.arc(0,0,R,-Math.PI/2,Math.PI/2,true);    /* down the left limb, top to bottom */
+        x.ellipse(0,0,Math.abs(k)*R,R,0,Math.PI/2,-Math.PI/2,k>0);/* back up along the edge of the light */
+        x.closePath(); x.filter='blur(2.4px)'; x.fillStyle='rgba(4,7,22,.8)'; x.fill(); x.restore();
+      }
+      moonEl.appendChild(cv);
+    }catch(e){}
+  }
+  function moonLine(){ var m=moonNow(), pc=Math.round(m.lit*100);
+    return T('Tonight’s moon: ','قمر الليلة: ')+L(m.name)+(pc>2&&pc<98?' · '+(ar()?'مُضاء '+num(pc)+'٪':pc+'% lit'):''); }
+
+  /* ═════════════ 3 · your nights (kept on this phone only) ═════════════ */
+  /* a night belongs to the evening it began on: before noon it is still "last night" */
+  var dayKey=function(d){ d=d||new Date(); var x=new Date(d.getTime()-(d.getHours()<12?86400000:0)); return x.getFullYear()+'-'+pad2(x.getMonth()+1)+'-'+pad2(x.getDate()); };
+  function note(plan){ try{ var h=new Date().getHours(); if(!plan||!(h>=18||h<6)) return; var st=LS(), k=dayKey(), e=null;
+      st.log.forEach(function(x){ if(x.d===k) e=x; }); if(!e){ e={d:k}; st.log.push(e); }
+      e.k=(plan.kind||'')+(plan.key?':'+plan.key:''); e.t=[plan.titleEn||plan.title||'',plan.titleAr||plan.title||''];
+      while(st.log.length>60) st.log.shift(); SS(st); }catch(e){} }
+  function lastNight(){ var st=LS(), k=dayKey(), e=null; st.log.forEach(function(x){ if(x.d===k) e=x; }); return e; }
+  function rate(qv){ var st=LS(), k=dayKey(); st.log.forEach(function(x){ if(x.d===k) x.q=qv; }); SS(st); }
+  function best(){ var st=LS(), c={}, top=null; st.log.forEach(function(x){ if(x.q===3&&x.t){ var n=L(x.t); if(!n) return; c[n]=(c[n]||0)+1; if(!top||c[n]>c[top]) top=n; } });
+    var rated=st.log.filter(function(x){ return x.q; }).length; return rated>=3&&top&&c[top]>=2?{name:top,n:c[top]}:null; }
+  var QN=[null,['Rough','متعبة'],['Okay','مقبولة'],['Deep','عميقة']];
+  function strip(){ var st=LS(), by={}, row=q('div','sl128-nights'); st.log.forEach(function(x){ by[x.d]=x; });
+    /* the newest dot is the night that is running or has just been: before noon that is still last night */
+    var base=new Date(); if(base.getHours()<12) base=new Date(base.getTime()-86400000);
+    for(var i=13;i>=0;i--){ var d=new Date(base.getTime()-i*86400000), k=dayKey(new Date(d.getFullYear(),d.getMonth(),d.getDate(),20)), e=by[k], dot=q('i','sl128-dot'+(e?(e.q?' q'+e.q:' q0'):''));
+      dot.title=k+(e&&e.q?' · '+L(QN[e.q]):''); row.appendChild(dot); }
+    return row; }
+
+  /* ═════════════ 4 · the overlays for the dark ═════════════ */
+  var wl=null, open=null;
+  function awake(on){ try{
+      if(on){ if('wakeLock' in navigator&&!wl) navigator.wakeLock.request('screen').then(function(s){ wl=s; try{ s.addEventListener('release',function(){ if(wl===s) wl=null; }); }catch(e){} }).catch(function(){}); }
+      else if(wl){ var s=wl; wl=null; s.release().catch(function(){}); }
+    }catch(e){} }
+  document.addEventListener('visibilitychange',function(){ if(!document.hidden&&open&&open.awake) awake(true); });
+  function overlay(cls,label){
+    closeAll();
+    var o=q('div','sl128-ov '+cls); o.setAttribute('role','dialog'); o.setAttribute('aria-label',label);
+    var bar=q('div','sl128-bar'); o.appendChild(bar);
+    document.body.appendChild(o); document.body.classList.add('sl128-open'); requestAnimationFrame(function(){ o.classList.add('on'); });
+    var showT=0, me={el:o,bar:bar,awake:true,timers:[],raf:0,done:false,
+      show:function(){ o.classList.add('show'); clearTimeout(showT); showT=setTimeout(function(){ o.classList.remove('show'); },4200); },
+      close:function(){ if(me.done) return; me.done=true; clearTimeout(showT); me.timers.forEach(function(t){ clearInterval(t); clearTimeout(t); }); cancelAnimationFrame(me.raf);
+        if(open===me) open=null; awake(false); document.body.classList.remove('sl128-open'); removeEventListener('keydown',onKey); o.classList.remove('on'); setTimeout(function(){ try{ o.remove(); }catch(e){} },450); }};
+    var onKey=function(e){ if(e.key==='Escape') me.close(); };
+    addEventListener('keydown',onKey);
+    /* the first touch only brings the buttons back, so nothing is pressed by accident in the dark */
+    o.addEventListener('pointerdown',function(e){ if(e.target&&e.target.closest&&e.target.closest('.sl128-bar')&&o.classList.contains('show')) return; me.show(); },true);
+    open=me; awake(true); me.show();
+    return me;
+  }
+  function closeAll(){ if(open) open.close(); }
+
+  /* a light that breathes: in as it grows, out as it fades; from eleven breaths a minute down to six, then dark. Nothing is held. */
+  function light(minutes){
+    minutes=minutes||8;
+    var me=overlay('sl128-light',T('Breathing light','ضوء التنفّس'));
+    var disc=q('i','sl128-disc'), hint=q('p','sl128-hint',T('In as it grows. Out as it fades.','شهيق حين يكبر. زفير حين يخفت.')), sub=q('p','sl128-sub',T('It slows down by itself, then goes dark.','يتباطأ من تلقاء نفسه، ثم يعتم.'));
+    me.el.insertBefore(disc,me.bar); me.el.insertBefore(hint,me.bar); me.el.insertBefore(sub,me.bar);
+    var endB=q('button','sl-chip ghost',T('End','إنهاء')); endB.type='button'; me.bar.appendChild(endB); endB.addEventListener('click',function(){ me.close(); });
+    var t0=performance.now(), last=t0, total=minutes*60000, phase=0, IN=.4;
+    me.state=function(){ return {phase:phase,el:performance.now()-t0,total:total}; };
+    var frame=function(now){ if(me.done) return;
+      var el=now-t0, k=Math.min(1,el/total), bpm=11-5*k; phase+=Math.max(0,Math.min(250,now-last))/60000*bpm; last=now;
+      var u=phase%1, v=u<IN?(1-Math.cos(Math.PI*u/IN))/2:(1+Math.cos(Math.PI*(u-IN)/(1-IN)))/2;
+      var fade=el>total?Math.max(0,1-(el-total)/30000):1;
+      disc.style.transform='translate(-50%,-50%) scale('+(.46+.54*v).toFixed(4)+')'; disc.style.opacity=((.14+.76*v)*fade).toFixed(4);
+      if(el>26000&&!me.el.classList.contains('quiet')) me.el.classList.add('quiet');
+      if(el>total+30000){ me.el.classList.add('dark'); me.awake=false; awake(false); return; }   /* over: the screen is black and the phone may lock itself */
+      me.raf=requestAnimationFrame(frame); };
+    me.raf=requestAnimationFrame(frame);
+    return me;
+  }
+  /* a dim clock and nothing else. It moves a little every minute so no pixel is worn. */
+  function bedClock(state){
+    var st=LS(), me=overlay('sl128-clock',T('Bedside clock','ساعة السرير'));
+    var box=q('div','sl128-clockbox'), tm=q('div','sl128-time'), left=q('div','sl128-left'); box.appendChild(tm); box.appendChild(left); me.el.insertBefore(box,me.bar);
+    var dimB=q('button','sl-chip ghost',''); dimB.type='button'; var endB=q('button','sl-chip ghost',T('Close','إغلاق')); endB.type='button'; me.bar.appendChild(dimB); me.bar.appendChild(endB);
+    var LV=[['Dim','خافت'],['Dimmer','أخفت'],['Faintest','الأخفت']];
+    var paintDim=function(){ me.el.dataset.b=String(st.bright); dimB.textContent=T('Light: ','الضوء: ')+L(LV[st.bright]||LV[1]); };
+    dimB.addEventListener('click',function(){ st.bright=((+st.bright||0)+1)%3; SS(st); paintDim(); me.show(); });
+    endB.addEventListener('click',function(){ me.close(); });
+    var parts=function(d){ try{ var ps=new Intl.DateTimeFormat(ar()?'ar-u-nu-arab':'en',{hour:'numeric',minute:'2-digit'}).formatToParts(d), main='', per='';
+          ps.forEach(function(x){ if(x.type==='dayPeriod') per=x.value; else if(x.type==='hour'||x.type==='minute'||(x.type==='literal'&&/[:.٫]/.test(x.value))) main+=x.value.replace(/\s/g,''); });
+          if(main) return [main,per]; }catch(e){} return [clockText(d),'']; };
+    var lastM=-1, tick=function(){ var d=new Date(), m=d.getMinutes(); if(m!==lastM){ lastM=m; var pp=parts(d); tm.textContent=pp[0]; if(pp[1]){ tm.appendChild(q('small','',pp[1])); }
+        box.style.transform='translate(calc(-50% + '+(((m*7)%23)-11)+'px),calc(-50% + '+(((m*5)%31)-15)+'px))'; }
+      var s=null; try{ s=state&&state(); }catch(e){}
+      left.textContent=s&&s.endAt>Date.now()?T('Sound: ','الصوت: ')+num(Math.max(1,Math.round((s.endAt-Date.now())/60000)))+' '+T('min left','دقيقة متبقّية'):''; };
+    paintDim(); tick(); me.timers.push(setInterval(tick,1000));
+    return me;
+  }
+
+  /* ═════════════ 5 · what Sleep's own page shows ═════════════ */
+  /* under the heading: tonight's moon, and in the morning one question about the night */
+  function top(pg,api){
+    try{
+      pg.appendChild(q('p','sl128-moonline',moonLine()));
+      var h=new Date().getHours(), e=lastNight();
+      if(h>=5&&h<14&&e&&!e.q){
+        var card=q('div','sl128-card sl128-morning'); card.appendChild(q('div','sl-k',T('Good morning','صباح الخير')));
+        card.appendChild(q('h3','sl-h3',T('How was the night?','كيف كانت ليلتك؟')));
+        if(e.t&&L(e.t)) card.appendChild(q('p','sl-note',T('You fell asleep to: ','غفوتَ على: ')+L(e.t)));
+        var row=q('div','sl-chips');
+        [1,2,3].forEach(function(v){ var b=q('button','sl-chip',L(QN[v])); b.type='button'; b.dataset.q=String(v);
+          b.addEventListener('click',function(){ rate(v); card.innerHTML=''; card.appendChild(q('div','sl-k',T('Noted','سُجّلت')));
+            card.appendChild(q('p','sl-note',v===1?T('Rough nights happen. Tonight is a new one.','الليالي المتعبة تحدث. والليلة ليلة جديدة.'):v===2?T('Good enough. See you tonight.','لا بأس بها. نلتقي الليلة.'):T('A deep one. See you tonight.','ليلة عميقة. نلتقي الليلة.')));
+            card.appendChild(strip()); var bt=best(); if(bt) card.appendChild(q('p','sl-note',T('Your deepest nights came after: ','أعمق لياليك جاءت بعد: ')+bt.name)); });
+          row.appendChild(b); });
+        card.appendChild(row); pg.appendChild(card);
+      }
+    }catch(e){}
+  }
+  /* after the sounds: the tools for the dark */
+  function tools(pg,api){
+    try{
+      var st=LS(), sec=q('section','sl-sec sl128-tools'); sec.appendChild(q('h3','sl-h3',T('For the dark','لأجل العتمة')));
+      sec.appendChild(q('p','sl-note',T('Three quiet things for the bedside. None of them speaks.','ثلاثة أشياء هادئة قرب السرير. لا يتكلّم أيٌّ منها.')));
+      var list=q('div','sl-list');
+      var rowB=function(cls,t,s,fn){ var b=q('button','sl-row '+cls); b.type='button'; b.innerHTML='<span><b></b><em></em></span><i>›</i>'; b.querySelector('b').textContent=t; b.querySelector('em').textContent=s; b.addEventListener('click',fn); list.appendChild(b); return b; };
+      rowB('sl128-go-light',T('Breathing light','ضوء التنفّس'),T('A soft light to breathe with. It slows down, then goes dark · 8 min','ضوءٌ ناعم تتنفّس معه. يتباطأ ثم يعتم · ٨ د'),function(){ light(8); });
+      rowB('sl128-go-light20',T('Breathing light, long','ضوء التنفّس، طويل'),T('The same, for a busier head · 20 min','الشيء نفسه، لرأسٍ أكثر ازدحامًا · ٢٠ د'),function(){ light(20); });
+      rowB('sl128-go-clock',T('Bedside clock','ساعة السرير'),T('A dim clock and nothing else. Best with the phone on its charger','ساعة خافتة ولا شيء غيرها. الأفضل والهاتف على الشاحن'),function(){ bedClock(api&&api.state); });
+      sec.appendChild(list);
+
+      /* when to wake */
+      var card=q('div','sl128-card sl128-wake'); card.appendChild(q('h4','sl128-h4',T('When to wake','متى أستيقظ؟')));
+      var l1=q('p','sl128-lab',T('If you fall asleep in the next quarter of an hour, wake at','إن غفوتَ خلال ربع الساعة القادم، فاستيقظ عند')), r1=q('div','sl128-times');
+      var l2=q('label','sl128-lab sl128-need'), sp=q('span','',T('Or I have to be up at','أو عليّ أن أنهض عند')), inp=document.createElement('input'); inp.type='time'; inp.className='sl128-time-in'; inp.value=/^\d\d:\d\d$/.test(st.wake)?st.wake:'07:00';
+      inp.setAttribute('aria-label',T('The time I have to be up','الوقت الذي عليّ أن أنهض فيه')); l2.appendChild(sp); l2.appendChild(inp);
+      var l3=q('p','sl128-lab',T('Then be asleep by','فلتكن نائمًا عند')), r2=q('div','sl128-times');
+      var chip=function(d,hours){ var c=q('span','sl128-t'); c.appendChild(q('b','',clockText(d))); c.appendChild(q('small','',hours)); return c; };
+      var HRS=[[4,['6 h','٦ س']],[5,['7½ h','٧٫٥ س']],[6,['9 h','٩ س']]];
+      var paint=function(){ r1.innerHTML=''; r2.innerHTML=''; var now=Date.now();
+        HRS.forEach(function(x){ r1.appendChild(chip(new Date(now+15*60000+x[0]*90*60000),L(x[1]))); });
+        var m=/^(\d\d):(\d\d)$/.exec(inp.value||''); if(!m) return; var w=new Date(); w.setHours(+m[1],+m[2],0,0); if(w.getTime()<=now) w=new Date(w.getTime()+86400000);
+        HRS.slice().reverse().forEach(function(x){ r2.appendChild(chip(new Date(w.getTime()-x[0]*90*60000),L(x[1]))); }); };
+      inp.addEventListener('change',function(){ var s2=LS(); s2.wake=inp.value; SS(s2); paint(); }); inp.addEventListener('input',paint);
+      card.appendChild(l1); card.appendChild(r1); card.appendChild(l2); card.appendChild(l3); card.appendChild(r2);
+      card.appendChild(q('p','sl128-fine',T('Sleep moves in cycles of roughly ninety minutes, and waking near the end of one usually feels lighter. A guide, not a rule.','النوم يمضي في دوراتٍ مدّتها نحو تسعين دقيقة، والاستيقاظ قرب نهاية إحداها أخفّ في الغالب. هذا دليلٌ لا قاعدة.')));
+      paint(); sec.appendChild(card);
+
+      /* the time on the dark screen, and the last two weeks */
+      var card2=q('div','sl128-card sl128-yours'); card2.appendChild(q('h4','sl128-h4',T('Your nights','لياليك')));
+      card2.appendChild(strip());
+      var bt=best(); card2.appendChild(q('p','sl128-fine',bt?T('Your deepest nights came after: ','أعمق لياليك جاءت بعد: ')+bt.name:T('Fourteen nights, newest on the right. In the morning Sleep asks one question, and the nights fill in. Kept on this phone only.','أربع عشرة ليلة، أحدثها في الطرف. في الصباح يسألك النوم سؤالًا واحدًا فتمتلئ الليالي. تبقى على هذا الهاتف وحده.')));
+      var tg=q('button','sl-chip small'+(st.clock?' on':''),''); tg.type='button'; tg.className+=' sl128-tg';
+      var tgPaint=function(){ tg.textContent=T('Time on the dark screen: ','الوقت على الشاشة المعتمة: ')+(st.clock?T('on','يظهر'):T('off','مخفي')); tg.classList.toggle('on',!!st.clock); tg.setAttribute('aria-pressed',st.clock?'true':'false'); };
+      tg.addEventListener('click',function(){ st=LS(); st.clock=!st.clock; SS(st); tgPaint(); }); tgPaint(); card2.appendChild(tg);
+      sec.appendChild(card2);
+      pg.appendChild(sec);
+    }catch(e){}
+  }
+  /* the time, faint, on the black screen of a night (only if it was switched on) */
+  function onBlack(black){
+    try{ if(!LS().clock||!black||black.querySelector('.sl128-bt')) return; var t=q('span','sl128-bt',clockText(new Date())); black.appendChild(t);
+      var iv=setInterval(function(){ if(!black.isConnected){ clearInterval(iv); return; } t.textContent=clockText(new Date()); },15000); }catch(e){}
+  }
+
+  window.__sl128={night:night,moonNow:moonNow,moonLine:moonLine,shade:shade,note:note,top:top,tools:tools,onBlack:onBlack,light:light,clock:bedClock,closeAll:closeAll,dayKey:dayKey,
+    _state:function(){ return open?{cls:open.el.className,light:open.state?open.state():null}:null; },_ls:LS};
+})();
+
+</script>
+</body>
+</html>

@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Inner Space Plus · owner</title>
+<style>
+  :root{color-scheme:dark;--gold:#e2c27a;--ink:#f3f0e6;--dim:rgba(243,240,230,.62);--line:rgba(255,255,255,.14);--bg:#050908;--card:#0c1413}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+  main{max-width:760px;margin:0 auto;padding:28px 18px 60px;display:flex;flex-direction:column;gap:18px}
+  h1{margin:0;font:400 2rem/1.15 Georgia,"Times New Roman",serif}
+  h2{margin:0 0 10px;font:600 .8rem/1.3 system-ui,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:var(--gold)}
+  p{margin:0 0 8px;color:var(--dim)}
+  section{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px}
+  label{display:block;font-size:.82rem;color:var(--dim);margin:0 0 6px}
+  input,select,textarea,button{font:inherit;color:inherit}
+  input,select,textarea{width:100%;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:#060b0a}
+  input:focus,select:focus,textarea:focus,button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+  textarea{min-height:150px;font:500 15px/1.7 ui-monospace,Consolas,monospace;letter-spacing:.04em;resize:vertical}
+  .row{display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end}
+  .row>div{flex:1;min-width:130px}
+  button{cursor:pointer;border:0;border-radius:999px;padding:12px 20px;background:var(--gold);color:#1b1404;font-weight:600}
+  button.quiet{background:transparent;color:var(--ink);border:1px solid var(--line);font-weight:500;padding:8px 14px;font-size:.84rem}
+  button[disabled]{opacity:.5;cursor:default}
+  #state{padding:10px 14px;border-radius:12px;border:1px solid var(--line);font-size:.92rem}
+  #state.ok{border-color:rgba(120,220,170,.5);color:#bff0d8}
+  #state.bad{border-color:rgba(255,150,130,.5);color:#ffc9bd}
+  table{width:100%;border-collapse:collapse;font-size:.86rem}
+  th,td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:middle}
+  th{color:var(--dim);font-weight:500}
+  td.code{font:500 .84rem/1.3 ui-monospace,Consolas,monospace;white-space:nowrap}
+  .off{opacity:.5;text-decoration:line-through}
+  .wrap{overflow-x:auto}
+  ol{margin:0;padding-left:20px;color:var(--dim)} ol li{margin:0 0 6px}
+  code{font:500 .9em ui-monospace,Consolas,monospace;color:var(--ink)}
+</style>
+</head>
+<body>
+<main>
+  <div><h1>Inner Space Plus</h1><p>Your page for unlock codes. Only you can use it: it needs your admin key.</p></div>
+
+  <section>
+    <h2>1 · Your admin key</h2>
+    <label for="key">ADMIN_TOKEN from Render (Environment tab). It stays in this browser tab only.</label>
+    <div class="row"><div style="flex:3"><input id="key" type="password" autocomplete="off" spellcheck="false"></div><div style="flex:none"><button id="go" type="button">Open</button></div></div>
+    <p id="state" style="margin-top:12px">Not connected yet.</p>
+  </section>
+
+  <section id="make" hidden>
+    <h2>2 · Make codes</h2>
+    <div class="row">
+      <div><label for="plan">Plan</label><select id="plan"><option value="yearly">Yearly (366 days from first use)</option><option value="monthly">Monthly (31 days from first use)</option><option value="lifetime">Lifetime</option></select></div>
+      <div style="max-width:140px"><label for="count">How many</label><input id="count" type="number" min="1" max="200" value="1" inputmode="numeric"></div>
+      <div style="flex:none"><button id="mk" type="button">Make</button></div>
+    </div>
+    <label for="out" style="margin-top:14px">New codes (each one works on up to <span id="dev">3</span> devices). Send one to each buyer.</label>
+    <textarea id="out" readonly placeholder="They appear here."></textarea>
+    <div class="row" style="margin-top:10px"><div style="flex:none"><button id="copy" class="quiet" type="button">Copy all</button></div><p id="made" style="margin:0"></p></div>
+  </section>
+
+  <section id="used" hidden>
+    <h2>3 · Codes in use</h2>
+    <div class="wrap"><table><thead><tr><th>Code</th><th>Plan</th><th>First used</th><th>Runs until</th><th>Devices</th><th></th></tr></thead><tbody id="rows"></tbody></table></div>
+    <p id="none">Nobody has used a code yet.</p>
+  </section>
+
+  <section>
+    <h2>How selling with codes works</h2>
+    <ol>
+      <li>Put a payment link for each plan in <code>pay.json</code> (any provider), and set <code>"live": true</code>.</li>
+      <li>When someone pays, send them one code from this page.</li>
+      <li>In the app they tap <b>I have a code</b>, paste it, and Plus opens. The same code works again after they reinstall.</li>
+      <li>A refund? Find the code here and press <b>Switch off</b>.</li>
+    </ol>
+  </section>
+</main>
+<script>
+(function(){
+  'use strict';
+  var $=function(id){ return document.getElementById(id); }, key='';
+  try{ key=sessionStorage.getItem('is-admin')||''; $('key').value=key; }catch(e){}
+  var api=function(path,body){ return fetch(path,{method:body?'POST':'GET',headers:Object.assign({'x-admin-token':key},body?{'content-type':'application/json'}:{}),body:body?JSON.stringify(body):undefined,cache:'no-store'}).then(function(r){ return r.json().then(function(j){ return {status:r.status,j:j}; },function(){ return {status:r.status,j:{}}; }); }); };
+  var state=function(text,cls){ var s=$('state'); s.textContent=text; s.className=cls||''; };
+  var day=function(ms){ return ms?new Date(ms).toLocaleDateString(undefined,{year:'numeric',month:'short',day:'numeric'}):'—'; };
+  function load(){
+    return api('/api/license/list').then(function(r){
+      if(r.status===403){ $('make').hidden=true; $('used').hidden=true; return state('That key was not accepted. Copy ADMIN_TOKEN from Render again.','bad'); }
+      if(r.status!==200){ return state('The server did not answer ('+r.status+'). Is this page opened from your Inner Space site?','bad'); }
+      var d=r.j; $('make').hidden=false; $('used').hidden=false; $('dev').textContent=d.devicesPerCode||3;
+      state(d.configured?('Connected. Codes are switched on. '+(d.made||0)+' made so far, '+(d.used||[]).length+' in use.'):'Connected, but LICENSE_SECRET is not set on the server yet, so codes cannot be made. Add it in Render → Environment, then reload this page.',d.configured?'ok':'bad');
+      $('mk').disabled=!d.configured;
+      var tb=$('rows'); tb.textContent=''; (d.used||[]).forEach(function(u){
+        var tr=document.createElement('tr'), cell=function(t,c){ var td=document.createElement('td'); td.textContent=t; if(c) td.className=c; tr.appendChild(td); return td; };
+        cell(u.code,'code'+(u.revoked?' off':'')); cell(u.plan); cell(day(u.first)); cell(u.until?day(u.until)+(u.live?'':' (ended)'):'for good'); cell(String(u.devices));
+        var td=document.createElement('td'), b=document.createElement('button'); b.type='button'; b.className='quiet'; b.textContent=u.revoked?'Switch on':'Switch off';
+        b.addEventListener('click',function(){ b.disabled=true; api('/api/license/revoke',{code:u.code,back:!!u.revoked}).then(load); }); td.appendChild(b); tr.appendChild(td); tb.appendChild(tr); });
+      $('none').hidden=!!(d.used||[]).length;
+    }).catch(function(){ state('Could not reach the server. Open this page from your Inner Space site (https://…/plus-admin.html).','bad'); });
+  }
+  $('go').addEventListener('click',function(){ key=$('key').value.trim(); try{ sessionStorage.setItem('is-admin',key); }catch(e){} state('Checking…'); load(); });
+  $('key').addEventListener('keydown',function(e){ if(e.key==='Enter') $('go').click(); });
+  $('mk').addEventListener('click',function(){ var n=Math.max(1,Math.min(200,parseInt($('count').value,10)||1)); $('mk').disabled=true;
+    api('/api/license/make',{plan:$('plan').value,count:n}).then(function(r){ $('mk').disabled=false;
+      if(r.status!==200||!r.j.codes){ $('made').textContent='That did not work: '+((r.j&&r.j.error)||r.status); return; }
+      $('out').value=r.j.codes.join('\n')+($('out').value?'\n'+$('out').value:''); $('made').textContent=r.j.codes.length+' '+$('plan').value+' code'+(r.j.codes.length>1?'s':'')+' made. Copy them now: unused codes are not listed anywhere.'; load(); }); });
+  $('copy').addEventListener('click',function(){ var t=$('out'); if(!t.value) return; var done=function(){ $('copy').textContent='Copied'; setTimeout(function(){ $('copy').textContent='Copy all'; },1500); };
+    if(navigator.clipboard&&navigator.clipboard.writeText) navigator.clipboard.writeText(t.value).then(done,function(){ t.select(); document.execCommand('copy'); done(); }); else { t.select(); document.execCommand('copy'); done(); } });
+  if(key||/^(localhost|127\.)/.test(location.hostname)) load();
+})();
+</script>
+</body>
+</html>

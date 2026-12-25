@@ -1,3 +1,36 @@
+# Updating to V128 (read this first)
+
+**What is new for the upload.** V128 brings a new folder, `vox`, that must go up with the rest:
+
+- `vox/hum` (60 small sound files: the hums and vibrations of The Voice)
+- `vox/night` (12 files: the studio night sounds of Sleep)
+- `vox/p1.bin`, `vox/packs.json`, `vox/index.json` (Brian's recorded lines for Sleep: every wind-down, the 3 a.m. session and all six stories)
+
+The app itself still arrives as **two pieces** (GitHub's website refuses a single file over 25 MB) and the server joins them when it starts.
+
+**Steps** (two uploads, because GitHub takes at most 100 files at a time and this version has 102)
+
+1. On GitHub open the folder Render uses (`inner-space-final-V100/inner-space`).
+2. **Add file → Upload files**. Drag **everything inside this folder except the `vox` folder** onto the page
+   (the `server` folder too), then **Commit changes**.
+3. Again **Add file → Upload files**. Now drag the **`vox` folder itself** onto the page (75 files), then **Commit changes**.
+4. Render redeploys by itself after each commit. When the second one is done, Render's **Logs** should show:
+   `App: joined 2 pieces into inner-space.html (38.6 MB) V128` and `Recorded voice: 256 lines in 1 file(s)`.
+5. Open your site and reload twice.
+
+`pay.json` is left out of this zip on purpose, so the one on your site (and anything you set in it) stays as it is.
+
+**What the recorded lines change.** A line that is recorded plays straight from your own site: no ElevenLabs call, no credits,
+no waiting, and it works for every visitor. A line that is not recorded yet is said the way it was before (the server's voice, or the phone's).
+When more lines are recorded, only the three `vox/p…`, `packs.json` and `index.json` files change (and new `p2.bin`, `p3.bin`… appear): upload them the same way.
+
+If the log says *"the pieces do not match"*, one of the three `inner-space.app.*` files did not upload: upload them again.
+
+New in this version: the `vox` folder. Changed: `inner-space.app.*`, `sw.js`, `server/server.js`.
+Getting paid is explained in **PAYMENTS.md** (unchanged).
+
+---
+
 # Put Inner Space online (Render) — step by step
 
 When you finish, Inner Space has its own web address (like `https://inner-space-xxxx.onrender.com`).

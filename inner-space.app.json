@@ -1,0 +1,19 @@
+{
+ "version": "V128",
+ "size": 38578675,
+ "sha256": "afcc11c37b414b90800ff230b4a9161d32ef292b0bfb01d94cfd4fdaf39656b4",
+ "parts": [
+  "inner-space.app.1.bin",
+  "inner-space.app.2.bin",
+  "inner-space.app.3.bin",
+  "inner-space.app.4.bin",
+  "inner-space.app.5.bin",
+  "inner-space.app.6.bin",
+  "inner-space.app.7.bin",
+  "inner-space.app.8.bin",
+  "inner-space.app.9.bin",
+  "inner-space.app.10.bin",
+  "inner-space.app.11.bin",
+  "inner-space.app.12.bin"
+ ]
+}

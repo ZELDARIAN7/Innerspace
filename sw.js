@@ -1,4 +1,4 @@
-const VERSION = 'inner-space-v120-2';
+const VERSION = 'inner-space-v128-1';
 const asset = p => new URL(p, self.registration.scope).toString();
 const SHELL = [
   asset('./'),
@@ -26,6 +26,10 @@ self.addEventListener('fetch', event => {
   if (req.method !== 'GET') return;
   const url = new URL(req.url);
   if (url.origin !== self.location.origin || url.pathname.includes('/api/') || req.headers.has('range')) return;
+  /* V127: the payment settings and the owner's page are never kept: they must be fresh every time */
+  if (/\/(pay\.json|plus-admin\.html)$/.test(url.pathname)) return;
+  /* V128: the list of recorded lines must be fresh, and the lines themselves are kept by the browser's own cache, not here */
+  if (/\/vox\/index\.json$/.test(url.pathname) || url.pathname.includes('/vp/')) return;
 
   if (req.mode === 'navigate') {
     event.respondWith((async () => {
